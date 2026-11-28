@@ -82,6 +82,7 @@ export default [
     ignores: [
       ".jquery/**",
       "dist/**",
+      "src/jquery.form.js",
       "coverage/**",
       "test/ajax/**",
       "test-results/**",
@@ -91,7 +92,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ["src/**/*.js"],
+    files: ["src/esm/**/*.js"],
     languageOptions: {
       sourceType: "module",
       globals: { ...globals.browser },

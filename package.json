@@ -1,6 +1,6 @@
 {
   "name": "jquery-form",
-  "version": "4.6.0",
+  "version": "4.6.1",
   "description": "The jQuery Form Plugin allows you to easily and unobtrusively upgrade HTML forms to use AJAX.",
   "keywords": [
     "jquery",
@@ -26,7 +26,7 @@
   "unpkg": "dist/jquery.form.min.js",
   "files": [
     "dist",
-    "src",
+    "src/jquery.form.js",
     "LICENSE-MIT"
   ],
   "repository": {
@@ -46,7 +46,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "metrics": "node scripts/code-metrics.mjs",
-    "test": "npm run lint && npm run format:check && npm run build && vitest run --coverage --project !suite-webkit && vitest run --project suite-webkit",
+    "test": "npm run lint && npm run format:check && npm run build && vitest run --coverage --project !suite-webkit --project !suite-firefox && vitest run --project suite-webkit --project suite-firefox",
     "test:docker": "scripts/test-docker.sh",
     "test:e2e": "node scripts/pack-fixture.mjs && node --test test/e2e/published-node.test.mjs && playwright test",
     "test:e2e:docker": "scripts/test-docker.sh --e2e",
@@ -65,7 +65,9 @@
     "eslint-config-prettier": "10.1.8",
     "globals": "17.14.0",
     "jquery": "3.7.1",
+    "jquery112": "npm:jquery@1.12.4",
     "jquery4": "npm:jquery@4.0.0",
+    "jquery41": "npm:jquery@4.1.0",
     "jsdom": "31.0.1",
     "magic-string": "1.4.5",
     "playwright": "1.65.1",

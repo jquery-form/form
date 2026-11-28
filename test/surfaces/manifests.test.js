@@ -44,6 +44,20 @@ describe("when the package manifests are read", () => {
     expect(pkg.files).toContain("dist");
   });
 
+  // 4.3.0 published its classic build at src/jquery.form.js, and projects still copy it by path.
+  it("should publish src/jquery.form.js as a copy of the classic build", () => {
+    const source = readFileSync(new URL("../../src/jquery.form.js", import.meta.url), "utf8");
+    const classic = readFileSync(new URL("../../dist/jquery.form.js", import.meta.url), "utf8");
+
+    expect(pkg.files).toContain("src/jquery.form.js");
+    expect(source).toBe(classic);
+  });
+
+  it("should not publish the module sources the builds are made from", () => {
+    expect(pkg.files).not.toContain("src");
+    expect(pkg.files.filter((entry) => entry.startsWith("src/"))).toEqual(["src/jquery.form.js"]);
+  });
+
   it("should publish both licenses of the dual license", () => {
     expect(pkg.files).toContain("LICENSE-MIT");
   });
@@ -73,6 +87,18 @@ describe("when the package manifests are read", () => {
 });
 
 describe("when the dist files are read", () => {
+  // The module build must share the page's jQuery: a bundler resolves the bare specifier to the
+  // app's copy, where a path or URL would load a second jQuery and register the plugin on it.
+  it("should import jQuery in the module build only by the bare jquery specifier", () => {
+    const source = readFileSync(new URL("../../dist/jquery.form.mjs", import.meta.url), "utf8");
+
+    const specifiers = [...source.matchAll(/^(?:import|export)\b.*?from\s+['"]([^'"]+)['"]/gm)].map(
+      (match) => match[1]
+    );
+
+    expect(specifiers).toEqual(["jquery", "jquery"]);
+  });
+
   // #553: a block ESLint configuration comment in the classic build applies to code concatenated after it.
   it("should not ship file-wide ESLint configuration comments", () => {
     const builds = ["dist/jquery.form.js", "dist/jquery.form.mjs"];

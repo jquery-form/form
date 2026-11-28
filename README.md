@@ -16,19 +16,19 @@ jQuery is a dependency of the package and is installed with it.
 
 ## Download
 * **npm:** [jquery-form](https://www.npmjs.com/package/jquery-form). `dist/jquery.form.min.js` is the minified build, `dist/jquery.form.js` the readable one.
-* **GitHub:** each version's built files are in the `dist` folder of its tag, such as [`v4.6.0/dist`](https://github.com/jquery-form/form/tree/v4.6.0/dist); see the [releases](https://github.com/jquery-form/form/releases). The `dist` folder on `main` holds unreleased code.
+* **GitHub:** each version's built files are in the `dist` folder of its tag, such as [`v4.6.1/dist`](https://github.com/jquery-form/form/tree/v4.6.1/dist); see the [releases](https://github.com/jquery-form/form/releases). The `dist` folder on `main` holds unreleased code.
 
 ### CDN
 From jsDelivr:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/jquery-form@4.6.0/dist/jquery.form.min.js" integrity="sha384-6nWaJ1CxEQhUyWbY8mCCA3pAsWr1hPIee2byhQUP4SN9ydEguzTY7hVQV/NVNgiQ" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-form@4.6.1/dist/jquery.form.min.js" integrity="sha384-4Xz+VDJUQ/ijcQQ5xNLhUuPl/+Pj3hvI39d6ngjSLEF2EygwKs62OeAS0PC2TjNl" crossorigin="anonymous"></script>
 ```
 
 Or from cdnjs:
 
 ```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.6.0/jquery.form.min.js" integrity="sha384-6nWaJ1CxEQhUyWbY8mCCA3pAsWr1hPIee2byhQUP4SN9ydEguzTY7hVQV/NVNgiQ" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.6.1/jquery.form.min.js" integrity="sha384-4Xz+VDJUQ/ijcQQ5xNLhUuPl/+Pj3hvI39d6ngjSLEF2EygwKs62OeAS0PC2TjNl" crossorigin="anonymous"></script>
 ```
 
 ## Usage
@@ -36,7 +36,7 @@ With a script tag, load the plugin after jQuery:
 
 ```html
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/jquery-form@4.6.0/dist/jquery.form.min.js" integrity="sha384-6nWaJ1CxEQhUyWbY8mCCA3pAsWr1hPIee2byhQUP4SN9ydEguzTY7hVQV/NVNgiQ" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-form@4.6.1/dist/jquery.form.min.js" integrity="sha384-4Xz+VDJUQ/ijcQQ5xNLhUuPl/+Pj3hvI39d6ngjSLEF2EygwKs62OeAS0PC2TjNl" crossorigin="anonymous"></script>
 ```
 
 With a bundler, importing the module registers the plugin on the jQuery that `import "jquery"` resolves to, so `jquery` must be importable:
@@ -74,7 +74,7 @@ $(function () {
 A form with a selected file, or a `multipart/form-data` enctype, is sent with [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData) over [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest), and the `uploadProgress` option reports progress as the upload proceeds. With `iframe: true`, the form is posted through a hidden iframe instead, which needs the server to return HTML-safe responses; see [`iframe`](https://jquery-form.github.io/form/options/#iframe).
 
 ## Compatibility
-* Requires jQuery 1.7.2 or later. `main` is tested against jQuery 1.7.2, 3.7.1 and 4.0.0, on Chromium, Firefox and WebKit.
+* Requires jQuery 1.7.2 or later. `main` is tested against jQuery 1.7.2, 1.12.4, 3.7.1, 4.0.0 and 4.1.0, on Chromium, Firefox and WebKit.
 * jQuery 4 needs 4.4.0 or later; 4.3.0 uses APIs that jQuery 4 removed.
 * With `delegation: true` on jQuery 3 and later, every form on the page is handled, not only the selected ones; use `delegation: "<selector>"` instead. ([issue #353](https://github.com/jquery-form/form/issues/353))
 * **Not** compatible with the jQuery slim builds, which leave out AJAX.

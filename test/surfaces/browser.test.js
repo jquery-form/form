@@ -44,6 +44,24 @@ describe("when the classic build is loaded by a script tag", () => {
   });
 });
 
+// WordPress, OpenSourcePOS, Eventum and SHIRASAGI copy or concatenate this path, which was the
+// classic build and package main in 4.3.0. Bower, Composer and jsDelivr's /gh/ URLs serve it from git.
+describe("when the 4.3.0 source path is loaded by a script tag", () => {
+  it("should register $.fn.ajaxSubmit on the global jQuery", async () => {
+    // Arrange
+    const page = `<script src="${jquery3}"></script>
+      <script>window.onerror = function (message) { window.result = message; };</script>
+      <script src="/raw/src/jquery.form.js"></script>
+      <script>window.result = typeof jQuery.fn.ajaxSubmit;</script>`;
+
+    // Act
+    const result = await loadPage(page);
+
+    // Assert
+    expect(result).toBe("function");
+  });
+});
+
 describe("when the classic build runs its factory", () => {
   it("should run the factory body in strict mode", async () => {
     // A sloppy-mode write to a read-only property is silently ignored; a strict one throws.
@@ -104,5 +122,21 @@ describe("when the module build is bundled with the CommonJS jQuery 3", () => {
 
     expect(plugin).toBe("function");
     expect(form).toBe($);
+  });
+});
+
+// Review Board imports the default export and calls it like the 4.3.0 CommonJS factory:
+// setupJQueryForm(globalThis, $). Since 4.4.0 bundlers load the module build, whose default is jQuery.
+describe("when the module build's default export is called like the CommonJS factory", () => {
+  it("should not throw or replace the registered plugin", () => {
+    // Arrange
+    const ajaxSubmit = $.fn.ajaxSubmit;
+
+    // Act
+    const call = () => form(globalThis, $);
+
+    // Assert
+    expect(call).not.toThrow();
+    expect($.fn.ajaxSubmit).toBe(ajaxSubmit);
   });
 });

@@ -1,5 +1,5 @@
 import { assert, describe, it } from "vitest";
-import { isSuccessful, urlencode, wellFormedData } from "../../src/successful-controls.js";
+import { isSuccessful, urlencode, wellFormedData } from "../../src/esm/successful-controls.js";
 
 describe("successful controls", function () {
   describe("isSuccessful", function () {

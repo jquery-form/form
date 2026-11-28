@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, release/4.x]
     paths-ignore: ["docs/**", "**/*.md"]
   # No paths-ignore on pull requests: a skipped workflow never reports the required checks, which
   # blocks the merge. The `changes` job skips the slow steps instead when only docs changed.
@@ -68,16 +68,16 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}
-      - name: Install Chromium and WebKit
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}-chromium-webkit-firefox
+      - name: Install Chromium, WebKit and Firefox
         if: env.CODE == 'true'
         run: |
           start=$(date +%s)
-          trap 'printf "%s\t%s\n" "Install Chromium and WebKit" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
-          npx playwright install --with-deps chromium webkit
+          trap 'printf "%s\t%s\n" "Install Chromium, WebKit and Firefox" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
+          npx playwright install --with-deps chromium webkit firefox
       - name: Check the test script matches the CI steps
         run: |
-          expected="npm run lint && npm run format:check && npm run build && vitest run --coverage --project !suite-webkit && vitest run --project suite-webkit"
+          expected="npm run lint && npm run format:check && npm run build && vitest run --coverage --project !suite-webkit --project !suite-firefox && vitest run --project suite-webkit --project suite-firefox"
           actual=$(node -p "require('./package.json').scripts.test")
           if [ "$actual" != "$expected" ]; then
             echo "package.json test script has drifted from the CI steps."
@@ -106,19 +106,19 @@ jobs:
         run: |
           start=$(date +%s)
           trap 'printf "%s\t%s\n" "vitest run --coverage" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
-          npx vitest run --coverage --project !suite-webkit --reporter=default --reporter=json --outputFile.json=vitest-report.json
-      - name: vitest run --project suite-webkit
+          npx vitest run --coverage --project !suite-webkit --project !suite-firefox --reporter=default --reporter=json --outputFile.json=vitest-report.json
+      - name: vitest run --project suite-webkit --project suite-firefox
         if: env.CODE == 'true'
         run: |
           start=$(date +%s)
-          trap 'printf "%s\t%s\n" "vitest run --project suite-webkit" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
-          npx vitest run --project suite-webkit
+          trap 'printf "%s\t%s\n" "vitest run --project suite-webkit --project suite-firefox" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
+          npx vitest run --project suite-webkit --project suite-firefox
       - name: Check committed dist matches the build
         if: env.CODE == 'true'
         run: |
           start=$(date +%s)
           trap 'printf "%s\t%s\n" "Check committed dist matches the build" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
-          git diff --exit-code -- dist
+          git diff --exit-code -- dist src/jquery.form.js
       - name: Upload Vitest report
         if: always()
         uses: actions/upload-artifact@v7
@@ -147,11 +147,13 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit, firefox]
-        jquery: ["1.7.2", "3.7.1", "4.0.0"]
+        jquery: ["1.7.2", "1.12.4", "3.7.1", "4.0.0", "4.1.0"]
         include:
           - { jquery: "1.7.2", file: ".jquery/jquery-1.7.2.js" }
+          - { jquery: "1.12.4", file: "node_modules/jquery112/dist/jquery.js" }
           - { jquery: "3.7.1", file: "node_modules/jquery/dist/jquery.js" }
           - { jquery: "4.0.0", file: "node_modules/jquery4/dist/jquery.js" }
+          - { jquery: "4.1.0", file: "node_modules/jquery41/dist/jquery.js" }
     env:
       CODE: ${{ needs.changes.outputs.code }}
     steps:
@@ -187,7 +189,6 @@ jobs:
         run: npx vitest run --project suite-${{ matrix.browser }}
         env:
           JQUERY_FILE: ${{ matrix.file }}
-          JQUERY_FORM_FIREFOX: ${{ matrix.browser == 'firefox' && '1' || '' }}
 
   # End-to-end tests: the built plugin posting to a real server (npm run test:e2e).
   # Not a required check, so a docs-only PR can skip the whole job.
@@ -201,11 +202,13 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit, firefox]
-        jquery: ["1.7.2", "3.7.1", "4.0.0"]
+        jquery: ["1.7.2", "1.12.4", "3.7.1", "4.0.0", "4.1.0"]
         include:
           - { jquery: "1.7.2", file: ".jquery/jquery-1.7.2.js" }
+          - { jquery: "1.12.4", file: "node_modules/jquery112/dist/jquery.js" }
           - { jquery: "3.7.1", file: "node_modules/jquery/dist/jquery.js" }
           - { jquery: "4.0.0", file: "node_modules/jquery4/dist/jquery.js" }
+          - { jquery: "4.1.0", file: "node_modules/jquery41/dist/jquery.js" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -232,4 +235,3 @@ jobs:
         run: npm run test:e2e -- --project ${{ matrix.browser }}
         env:
           JQUERY_FILE: ${{ matrix.file }}
-          JQUERY_FORM_FIREFOX: ${{ matrix.browser == 'firefox' && '1' || '' }}

@@ -8,6 +8,7 @@ import {
   submitTransport,
   withAjaxSettings,
   withWindowErrors,
+  jqueryBehavior,
 } from "./helpers.js";
 
 describe("form", function () {
@@ -749,7 +750,7 @@ describe("form", function () {
         assert.deepEqual(submitted, { own: "kept" });
       });
 
-      // jQuery 1.7.2's selector engine calls setAttribute on the form itself, so it cannot run there.
+      // jQuery 1.x's selector engine (1.7.2 and 1.12.4) calls setAttribute on the form itself, so it cannot run there.
       it.skipIf(Number($.fn.jquery.split(".")[0]) < 3)(
         "should submit and restore a form whose controls shadow its methods",
         async function () {
@@ -784,7 +785,7 @@ describe("form", function () {
         ["ownerDocument", "the form's document"],
         ["getAttribute", "the form's attributes"],
       ].forEach(function ([name, member]) {
-        // jQuery 1.7.2's selector engine reads both members on the form itself.
+        // jQuery 1.x's selector engine (1.7.2 and 1.12.4) reads both members on the form itself.
         it.skipIf(Number($.fn.jquery.split(".")[0]) < 3)(
           `should upload when a control named ${name} shadows ${member}`,
           async function () {
@@ -1921,7 +1922,10 @@ describe("form", function () {
             $form.ajaxSubmit({ iframe: true, context: context, beforeSend: () => false });
 
             // jQuery 1.7.2 triggers a global event on every element that handles it.
-            assert.deepEqual(onContext, majorVersion < 3 ? ["ajaxComplete"] : []);
+            assert.deepEqual(
+              onContext,
+              jqueryBehavior().globalEventsReachElements ? ["ajaxComplete"] : []
+            );
             assert.deepEqual(onDocument, ["ajaxComplete"]);
           });
 
@@ -2461,7 +2465,7 @@ describe("form", function () {
 
             // jQuery 1.7.2's $.param writes null as "null".
             assert.deepEqual(fields, [
-              ["empty", majorVersion < 3 ? "null" : ""],
+              ["empty", jqueryBehavior().paramNull],
               ["computed", "called"],
               ["named", ""],
             ]);

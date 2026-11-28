@@ -3,7 +3,7 @@
 // ES module, with jsdom as the window. Each case runs in its own process, so globals and module
 // caches never leak between cases.
 import { after, before, describe, it } from "node:test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
@@ -119,6 +119,21 @@ describe("when the packed package is installed", () => {
       entries.filter((entry) => !existsSync(resolve(installed, entry))),
       []
     );
+  });
+
+  it("should ship src/jquery.form.js as the classic build, as 4.3.0 did, and no other src file", () => {
+    // Arrange
+    const classic = readFileSync(resolve(installed, "dist/jquery.form.js"), "utf8");
+
+    // Act
+    const source = readFileSync(resolve(installed, "src/jquery.form.js"), "utf8");
+    const others = readdirSync(resolve(installed, "src")).filter(
+      (name) => name !== "jquery.form.js"
+    );
+
+    // Assert
+    assert.equal(source, classic);
+    assert.deepEqual(others, []);
   });
 
   it("should ship both license files of the dual license", () => {

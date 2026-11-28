@@ -15,6 +15,7 @@ import {
   buildForm,
   recordDeprecations,
   submitTransport,
+  jqueryBehavior,
 } from "./helpers.js";
 
 function makeForm(html) {
@@ -592,6 +593,18 @@ describe("form", function () {
         });
 
         assert.ok(called, "callback hit");
+      });
+
+      // Concrete CMS reads the response in the callback it passes as the only argument.
+      it("should pass the response and status to a function argument, as to success", async function () {
+        const args = await new Promise(function (resolve) {
+          $("#form3").ajaxSubmit(function () {
+            resolve(Array.prototype.slice.call(arguments, 0, 2));
+          });
+        });
+
+        assert.match(args[0], /Lorem ipsum/);
+        assert.strictEqual(args[1], "success");
       });
 
       it("should call beforeSubmit with fields in document order when semantic is true", async function () {
@@ -1788,11 +1801,7 @@ describe("form", function () {
 
         const settings = submitWith($form, [{ data: { n: null } }]);
 
-        if (majorVersion() < 3) {
-          assert.strictEqual(settings.data, "n=null");
-        } else {
-          assert.strictEqual(settings.data, "n=");
-        }
+        assert.strictEqual(settings.data, "n=" + jqueryBehavior().paramNull);
       });
 
       it("should send only the fields when data is an empty object", function () {
@@ -1842,7 +1851,7 @@ describe("form", function () {
 
         const settings = submitWith($form, [{ data: { n: null } }]);
 
-        assert.strictEqual(uploadBody(settings).get("n"), majorVersion() < 3 ? "null" : "");
+        assert.strictEqual(uploadBody(settings).get("n"), jqueryBehavior().paramNull);
       });
 
       it("should keep a caller contentType while sending a urlencoded body", function () {
@@ -2431,7 +2440,7 @@ describe("form", function () {
         $form.ajaxSubmit({ beforeSend: () => false });
 
         const stored = $form.data("jqxhr");
-        if (majorVersion() < 3) {
+        if (jqueryBehavior().canceledAjaxReturnsFalse) {
           assert.strictEqual(stored, false);
         } else {
           assert.strictEqual(typeof stored.abort, "function");
@@ -2442,7 +2451,7 @@ describe("form", function () {
     });
 
     describe("controls named like form members", function () {
-      // jQuery 1.7.2's selector engine calls getAttribute on the form itself, so it cannot run there.
+      // jQuery 1.x's selector engine (1.7.2 and 1.12.4) calls getAttribute on the form itself, so it cannot run there.
       it.skipIf(Number($.fn.jquery.split(".")[0]) < 3)(
         "should submit when a control named getAttribute shadows the form",
         function () {
