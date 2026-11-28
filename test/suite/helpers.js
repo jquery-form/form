@@ -1,6 +1,44 @@
 import { afterEach, beforeAll, beforeEach } from "vitest";
 import { resetDeprecations } from "../../src/esm/diagnostics.js";
 
+// jQuery behaviors that some expectations follow. They changed in jQuery 1.8 and 1.9, not at 3.0,
+// so 1.12.4 behaves like 3.x here while 1.7.2 does not; tests read the behavior, not the version.
+let behavior;
+
+export function jqueryBehavior() {
+  behavior = behavior || probeJQueryBehavior();
+  return behavior;
+}
+
+function probeJQueryBehavior() {
+  const probe = $("<i></i>");
+  let hits = 0;
+  probe.on("jqfbehaviorprobe", () => hits++);
+  $.event.trigger("jqfbehaviorprobe");
+  probe.off("jqfbehaviorprobe");
+
+  let selectorErrorsThrow = false;
+  try {
+    probe.is("[");
+  } catch {
+    selectorErrorsThrow = true;
+  }
+
+  return {
+    // "null" and "undefined" on 1.7.2, "" from 1.8
+    paramNull: $.param({ n: null }).slice(2),
+    paramUndefined: $.param([{ name: "u", value: undefined }]).slice(2),
+    // 1.7.2 triggers a global event on every element with a handler for it
+    globalEventsReachElements: hits > 0,
+    selectorErrorsThrow: selectorErrorsThrow,
+    // 1.7.2's $.ajax returns false when beforeSend cancels; later versions return the jqXHR
+    canceledAjaxReturnsFalse:
+      $.ajax({ url: "ajax/text.html", global: false, beforeSend: () => false }) === false,
+    // 1.7.2 reads tabIndex as a number through its attrHooks
+    tabIndexAttr: $('<input tabindex="3">').attr("tabIndex"),
+  };
+}
+
 // helper method
 export var arrayCount = function (arr, key) {
   var count = 0;

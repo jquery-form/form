@@ -6,6 +6,7 @@ import {
   selectFiles,
   withAjaxStub,
   withUserAgent,
+  jqueryBehavior,
 } from "./helpers.js";
 
 // Records the change and input events that reach `root` while `run` executes.
@@ -159,10 +160,8 @@ describe("form", function () {
         $input.attr2("tabIndex"),
       ];
 
-      if (major < 3) {
-        assert.deepEqual(values, ["one", undefined, "disabled", 3]);
-      } else if (major < 4) {
-        assert.deepEqual(values, ["one", undefined, "disabled", "3"]);
+      if (major < 4) {
+        assert.deepEqual(values, ["one", undefined, "disabled", jqueryBehavior().tabIndexAttr]);
       } else {
         assert.deepEqual(values, ["one", undefined, "", "3"]);
       }
@@ -1076,12 +1075,12 @@ describe("form", function () {
       });
     });
 
-    it("should throw a selector syntax error on jQuery 3 and later when includeHidden is not a valid selector", function () {
+    it("should throw a selector syntax error, where jQuery does, when includeHidden is not a valid selector", function () {
       const $hidden = $('<input type="hidden" value="h">');
 
       const clear = () => $hidden.clearFields("[");
 
-      if (Number($.fn.jquery.split(".")[0]) < 3) {
+      if (!jqueryBehavior().selectorErrorsThrow) {
         assert.doesNotThrow(clear);
       } else {
         assert.throws(clear, /unrecognized expression/);

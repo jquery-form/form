@@ -6,6 +6,7 @@ import {
   selectFiles,
   buildForm,
   countHtmlParsed,
+  jqueryBehavior,
 } from "./helpers.js";
 
 describe("form", function () {
@@ -35,6 +36,18 @@ describe("form", function () {
         data.map((field) => field.name),
         ["inside", "outside"]
       );
+    });
+
+    // Concrete CMS passes formToArray(true) straight to $.ajax as data.
+    it("should give $.param only names and values when its result is used as $.ajax data", function () {
+      const $form = $(
+        '<form><input name="title" value="a-b" required><select name="kind"><option selected>x</option></select>' +
+          '<input type="checkbox" name="flag" value="on" checked></form>'
+      ).appendTo("#main");
+
+      const data = $form.formToArray(true);
+
+      assert.strictEqual($.param(data), "title=a-b&kind=x&flag=on");
     });
 
     it("should skip image inputs that were not clicked in semantic mode", function () {
@@ -932,8 +945,8 @@ describe("form", function () {
 
         const serialized = $form.formSerialize();
 
-        // jQuery before 3.0 turns undefined into "undefined" in $.param; later versions use "".
-        const missing = Number($.fn.jquery.split(".")[0]) < 3 ? "undefined" : "";
+        // jQuery 1.7.2 turns undefined into "undefined" in $.param; 1.8 and later use "".
+        const missing = jqueryBehavior().paramUndefined;
         assert.strictEqual(serialized, `a=1&map=go&map.x=${missing}&map.y=${missing}`);
       });
     });
