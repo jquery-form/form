@@ -282,11 +282,11 @@ const $ = createRequire(import.meta.url)("jquery-form")(window);
 
 ### `src` is no longer published
 
-**What changed.** The npm package no longer has the `src` directory, the ES modules that the `dist` files are built from. It holds `dist/jquery.form.js`, `dist/jquery.form.min.js` with its source map, `dist/jquery.form.mjs`, the two license files, `README.md` and `package.json`. A deep import such as `jquery-form/src/jquery.form.js` fails, and CDN URLs under `src` (for example on unpkg or jsDelivr) return not found for 5.0.
+**What changed.** The npm package no longer has the `src` directory. In 4.4.0 through 4.6.0 it held the ES modules that the `dist` files are built from; in 4.3.0 and from 4.6.1 it holds only `src/jquery.form.js`, a copy of the classic build. The 5.0 package holds `dist/jquery.form.js`, `dist/jquery.form.min.js` with its source map, `dist/jquery.form.mjs`, the two license files, `README.md` and `package.json`. A deep import such as `jquery-form/src/jquery.form.js` fails, and CDN URLs under `src` (for example on unpkg or jsDelivr) return not found for 5.0.
 
 **Why.** `src` is split into internal modules whose names and layout may change in any release. `dist/jquery.form.mjs` is the same code, as written and not transpiled, in one module, and the source map of `dist/jquery.form.min.js` embeds every source file, so debuggers still show it.
 
-**Are you affected?** Search your code, bundler configuration and CDN URLs for `jquery-form/src`. 4.x has no warning for this. Import `jquery-form`, or `jquery-form/dist/jquery.form.mjs`, instead.
+**Are you affected?** Search your code, bundler configuration, build scripts and CDN URLs for `jquery-form/src`, including scripts that copy or concatenate `src/jquery.form.js` from `node_modules`. 4.x has no warning for this. Import `jquery-form`, or `jquery-form/dist/jquery.form.mjs`, instead; a build that copies the classic script copies `dist/jquery.form.js`, which every release since 4.4.0 has.
 
 Before (the latest 4.x):
 
