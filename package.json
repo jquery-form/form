@@ -1,6 +1,6 @@
 {
   "name": "jquery-form",
-  "version": "4.6.0",
+  "version": "5.0.0-beta.1",
   "description": "The jQuery Form Plugin allows you to easily and unobtrusively upgrade HTML forms to use AJAX.",
   "keywords": [
     "jquery",
@@ -24,9 +24,17 @@
   "module": "dist/jquery.form.mjs",
   "jsdelivr": "dist/jquery.form.min.js",
   "unpkg": "dist/jquery.form.min.js",
+  "exports": {
+    ".": {
+      "module": "./dist/jquery.form.mjs",
+      "import": "./dist/jquery.form.mjs",
+      "default": "./dist/jquery.form.js"
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist",
-    "src",
     "LICENSE-MIT"
   ],
   "repository": {
@@ -46,14 +54,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "metrics": "node scripts/code-metrics.mjs",
-    "test": "npm run lint && npm run format:check && npm run build && vitest run --coverage --project !suite-webkit && vitest run --project suite-webkit",
+    "test": "npm run lint && npm run format:check && npm run build && vitest run --coverage --project !suite-webkit --project !suite-firefox && vitest run --project suite-webkit --project suite-firefox",
     "test:docker": "scripts/test-docker.sh",
     "test:e2e": "node scripts/pack-fixture.mjs && node --test test/e2e/published-node.test.mjs && playwright test",
     "test:e2e:docker": "scripts/test-docker.sh --e2e",
     "test:firefox": "scripts/test-docker.sh --project suite-firefox"
   },
-  "dependencies": {
-    "jquery": ">=1.7.2"
+  "peerDependencies": {
+    "jquery": ">=3.5.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -65,7 +73,9 @@
     "eslint-config-prettier": "10.1.8",
     "globals": "17.14.0",
     "jquery": "3.7.1",
+    "jquery35": "npm:jquery@3.5.0",
     "jquery4": "npm:jquery@4.0.0",
+    "jquery41": "npm:jquery@4.1.0",
     "jsdom": "31.0.1",
     "magic-string": "1.4.5",
     "playwright": "1.65.1",
