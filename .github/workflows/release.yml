@@ -43,7 +43,7 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: npm test
       - name: Check committed dist matches the build
-        run: git diff --exit-code -- dist
+        run: git diff --exit-code -- dist src/jquery.form.js
       - name: Check the tag matches an unpublished package version
         if: startsWith(github.ref, 'refs/tags/v')
         run: |

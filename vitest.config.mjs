@@ -53,7 +53,7 @@ const ajaxHtmlFixtures = serveFiles(
 // Surface pages must load files as consumers would, without Vite rewriting bare imports.
 const rawFiles = serveFiles(
   "raw-files",
-  /^\/raw\/((?:dist|node_modules)\/[\w./@-]+\.m?js)$/,
+  /^\/raw\/((?:dist|node_modules)\/[\w./@-]+\.m?js|src\/jquery\.form\.js)$/,
   (file) => file,
   { "Content-Type": "text/javascript" }
 );

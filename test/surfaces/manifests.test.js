@@ -44,6 +44,20 @@ describe("when the package manifests are read", () => {
     expect(pkg.files).toContain("dist");
   });
 
+  // 4.3.0 published its classic build at src/jquery.form.js, and projects still copy it by path.
+  it("should publish src/jquery.form.js as a copy of the classic build", () => {
+    const source = readFileSync(new URL("../../src/jquery.form.js", import.meta.url), "utf8");
+    const classic = readFileSync(new URL("../../dist/jquery.form.js", import.meta.url), "utf8");
+
+    expect(pkg.files).toContain("src/jquery.form.js");
+    expect(source).toBe(classic);
+  });
+
+  it("should not publish the module sources the builds are made from", () => {
+    expect(pkg.files).not.toContain("src");
+    expect(pkg.files.filter((entry) => entry.startsWith("src/"))).toEqual(["src/jquery.form.js"]);
+  });
+
   it("should publish both licenses of the dual license", () => {
     expect(pkg.files).toContain("LICENSE-MIT");
   });

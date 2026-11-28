@@ -88,6 +88,8 @@ export default {
   output: [
     { file: "dist/jquery.form.mjs", format: "es", plugins: [moduleLayout] },
     { file: "dist/jquery.form.js", format: "es", plugins: [classicLayout] },
+    // The same classic build at the path 4.3.0 published it, for projects that copy it by path.
+    { file: "src/jquery.form.js", format: "es", plugins: [classicLayout] },
     {
       file: "dist/jquery.form.min.js",
       format: "es",

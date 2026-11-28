@@ -75,7 +75,7 @@ jQuery Form uses [Node.js](https://nodejs.org/), [Rollup](https://rollupjs.org/)
    npm test
    ```
 
-Edit the ES modules in `src/`, never `dist/`. `src/jquery.form.js` is the entry point that registers the plugin's methods; the other modules hold the serialization, the transports and the helpers it uses. `npm test` rebuilds `dist/`; commit the rebuilt files with your change, since CI fails if they differ from the build.
+Edit the ES modules in `src/esm/`, never `dist/` or `src/jquery.form.js`. `src/esm/jquery.form.js` is the entry point that registers the plugin's methods; the other modules hold the serialization, the transports and the helpers it uses. `src/jquery.form.js` is a copy of the classic build, `dist/jquery.form.js`, at the path where 4.3.0 published it, because projects still copy that file by path. `npm test` rebuilds `dist/` and that copy; commit the rebuilt files with your change, since CI fails if they differ from the build.
 
 ### End-to-end tests
 

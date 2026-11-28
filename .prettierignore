@@ -2,6 +2,7 @@
 .jquery/
 coverage/
 dist/
+src/jquery.form.js
 docs/**/*.css
 docs/**/*.html
 docs/**/*.scss

@@ -26,7 +26,7 @@
   "unpkg": "dist/jquery.form.min.js",
   "files": [
     "dist",
-    "src",
+    "src/jquery.form.js",
     "LICENSE-MIT"
   ],
   "repository": {

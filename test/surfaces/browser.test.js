@@ -44,6 +44,24 @@ describe("when the classic build is loaded by a script tag", () => {
   });
 });
 
+// WordPress, OpenSourcePOS, Eventum and SHIRASAGI copy or concatenate this path, which was the
+// classic build and package main in 4.3.0. Bower, Composer and jsDelivr's /gh/ URLs serve it from git.
+describe("when the 4.3.0 source path is loaded by a script tag", () => {
+  it("should register $.fn.ajaxSubmit on the global jQuery", async () => {
+    // Arrange
+    const page = `<script src="${jquery3}"></script>
+      <script>window.onerror = function (message) { window.result = message; };</script>
+      <script src="/raw/src/jquery.form.js"></script>
+      <script>window.result = typeof jQuery.fn.ajaxSubmit;</script>`;
+
+    // Act
+    const result = await loadPage(page);
+
+    // Assert
+    expect(result).toBe("function");
+  });
+});
+
 describe("when the classic build runs its factory", () => {
   it("should run the factory body in strict mode", async () => {
     // A sloppy-mode write to a read-only property is silently ignored; a strict one throws.

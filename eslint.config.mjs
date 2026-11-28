@@ -82,6 +82,7 @@ export default [
     ignores: [
       ".jquery/**",
       "dist/**",
+      "src/jquery.form.js",
       "coverage/**",
       "test/ajax/**",
       "test-results/**",
