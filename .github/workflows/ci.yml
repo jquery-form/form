@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, release/4.x]
     paths-ignore: ["docs/**", "**/*.md"]
   # No paths-ignore on pull requests: a skipped workflow never reports the required checks, which
   # blocks the merge. The `changes` job skips the slow steps instead when only docs changed.
