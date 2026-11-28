@@ -447,7 +447,17 @@ The order:
      mutation testing came first; CI passed without a rerun. npm has 4.6.0 with provenance, and
      jsDelivr, cdnjs and Packagist serve it; the CDN SRI hashes match the published file. #544 is
      closed.
-6. **5.0** (Phase 14) after 4.6.0. Cut `release/4.x` from the 4.6.0 tag first (ADR-0002).
+   - 4.6.1 done 2026-11-28, the first release from `release/4.x` (cut at 6c29155, `main`'s tip
+     after 4.6.0; PR #648, merge commit 302dc93, tag `v4.6.1`). 4.4.0 had made `src/jquery.form.js`,
+     4.3.0's `main`, the ES module source, which broke projects that load that path as a classic
+     script (WordPress, SHIRASAGI, OpenSourcePOS, Eventum, and cdnjs's 4.6.0 `jquery.form.js`).
+     4.6.1 moves the module sources to `src/esm/` and commits the classic build at
+     `src/jquery.form.js` (ADR-0001). CI also tests jQuery 1.12.4 and 4.1.0, and Firefox runs in
+     `npm test`. npm has 4.6.1 on `latest` with provenance; jsDelivr, cdnjs and Packagist serve
+     it, and both CDN SRI hashes match. The 4.3.0–4.6.0 release notes now point at it. cdnjs/packages#2301
+     moves cdnjs to npm auto-update so 5.0's `src/` can't collide again. Idea for later: #649.
+6. **5.0** (Phase 14) after 4.6.0. `release/4.x` is cut (above). Before merging #646, update
+   `main`'s required checks to the 5.0 matrix (3.5.0, 3.7.1, 4.0.0, 4.1.0).
 
 Each release adds its column to `docs/metrics.md` and its section to the GitHub release notes.
 
