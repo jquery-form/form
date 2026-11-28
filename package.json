@@ -75,6 +75,7 @@
     "jquery": "3.7.1",
     "jquery35": "npm:jquery@3.5.0",
     "jquery4": "npm:jquery@4.0.0",
+    "jquery41": "npm:jquery@4.1.0",
     "jsdom": "31.0.1",
     "magic-string": "1.4.5",
     "playwright": "1.65.1",

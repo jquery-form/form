@@ -84,7 +84,7 @@ $(() => {
 A form with a selected file, or a `multipart/form-data` enctype, is sent with [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData) over [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest), and the `uploadProgress` option reports progress as the upload proceeds. The hidden-iframe transport is used only with `iframe: true`, and needs the server to return HTML-safe responses; see [`iframe`](https://jquery-form.github.io/form/options/#iframe).
 
 ## Compatibility
-* Requires jQuery 3.5 or later. 5.0 is tested against jQuery 3.5.0, 3.7.1 and 4.0.0, on Chromium, Firefox and WebKit.
+* Requires jQuery 3.5 or later. 5.0 is tested against jQuery 3.5.0, 3.7.1, 4.0.0 and 4.1.0, on Chromium, Firefox and WebKit.
 * Runs in current Chrome, Edge, Firefox (and Firefox ESR) and Safari. The builds use ES2020 syntax, so they need Chrome or Edge 80, Firefox 78 or Safari 14 or later.
 * **Not** compatible with the jQuery slim builds, which leave out AJAX.
 * For jQuery before 3.5, Internet Explorer, Opera 12 and earlier, or Edge 18 and earlier, use 4.x (`npm install jquery-form@4`). With jQuery 4, 4.x needs 4.4.0 or later; 4.3.0 and earlier use APIs that jQuery 4 removed.

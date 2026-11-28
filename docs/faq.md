@@ -9,7 +9,7 @@ Only jQuery, which is a peer dependency: npm 7 and later install it with the plu
 
 #### Which versions of jQuery does it work with?
 
-jQuery 3.5 and later. 5.0 is tested against jQuery 3.5.0, 3.7.1 and 4.0.0. The jQuery slim builds are not supported, because they leave out AJAX. For older jQuery versions, use the latest 4.x.
+jQuery 3.5 and later. 5.0 is tested against jQuery 3.5.0, 3.7.1, 4.0.0 and 4.1.0. The jQuery slim builds are not supported, because they leave out AJAX. For older jQuery versions, use the latest 4.x.
 
 #### I use 4.x. How do I upgrade to 5.0?
 

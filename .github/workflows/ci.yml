@@ -147,11 +147,12 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit, firefox]
-        jquery: ["3.5.0", "3.7.1", "4.0.0"]
+        jquery: ["3.5.0", "3.7.1", "4.0.0", "4.1.0"]
         include:
           - { jquery: "3.5.0", file: "node_modules/jquery35/dist/jquery.js" }
           - { jquery: "3.7.1", file: "node_modules/jquery/dist/jquery.js" }
           - { jquery: "4.0.0", file: "node_modules/jquery4/dist/jquery.js" }
+          - { jquery: "4.1.0", file: "node_modules/jquery41/dist/jquery.js" }
     env:
       CODE: ${{ needs.changes.outputs.code }}
     steps:
@@ -198,11 +199,12 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit, firefox]
-        jquery: ["3.5.0", "3.7.1", "4.0.0"]
+        jquery: ["3.5.0", "3.7.1", "4.0.0", "4.1.0"]
         include:
           - { jquery: "3.5.0", file: "node_modules/jquery35/dist/jquery.js" }
           - { jquery: "3.7.1", file: "node_modules/jquery/dist/jquery.js" }
           - { jquery: "4.0.0", file: "node_modules/jquery4/dist/jquery.js" }
+          - { jquery: "4.1.0", file: "node_modules/jquery41/dist/jquery.js" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
