@@ -147,11 +147,13 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit, firefox]
-        jquery: ["1.7.2", "3.7.1", "4.0.0"]
+        jquery: ["1.7.2", "1.12.4", "3.7.1", "4.0.0", "4.1.0"]
         include:
           - { jquery: "1.7.2", file: ".jquery/jquery-1.7.2.js" }
+          - { jquery: "1.12.4", file: "node_modules/jquery112/dist/jquery.js" }
           - { jquery: "3.7.1", file: "node_modules/jquery/dist/jquery.js" }
           - { jquery: "4.0.0", file: "node_modules/jquery4/dist/jquery.js" }
+          - { jquery: "4.1.0", file: "node_modules/jquery41/dist/jquery.js" }
     env:
       CODE: ${{ needs.changes.outputs.code }}
     steps:
@@ -201,11 +203,13 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit, firefox]
-        jquery: ["1.7.2", "3.7.1", "4.0.0"]
+        jquery: ["1.7.2", "1.12.4", "3.7.1", "4.0.0", "4.1.0"]
         include:
           - { jquery: "1.7.2", file: ".jquery/jquery-1.7.2.js" }
+          - { jquery: "1.12.4", file: "node_modules/jquery112/dist/jquery.js" }
           - { jquery: "3.7.1", file: "node_modules/jquery/dist/jquery.js" }
           - { jquery: "4.0.0", file: "node_modules/jquery4/dist/jquery.js" }
+          - { jquery: "4.1.0", file: "node_modules/jquery41/dist/jquery.js" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
