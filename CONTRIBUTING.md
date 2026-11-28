@@ -62,11 +62,11 @@ Full rationale: [ADR-0002](docs/adr/0002-branching-and-release.md).
 jQuery Form uses [Node.js](https://nodejs.org/), [Rollup](https://rollupjs.org/), [ESLint](https://eslint.org/), [Prettier](https://prettier.io/), and [Vitest](https://vitest.dev/) browser mode to build and validate the source. Here is how to set that up:
 
 1. Install the [Node.js](https://nodejs.org/) version in `.nvmrc` (with nvm: `nvm use`).
-2. Install dependencies and the test browsers (`npm test` runs the suite in Chromium and WebKit):
+2. Install dependencies and the test browsers (`npm test` runs the suite in Chromium, WebKit and Firefox):
 
    ```shell
    npm ci
-   npx playwright install chromium webkit
+   npx playwright install chromium webkit firefox
    ```
 
 3. Run lint, the build, and the tests:
@@ -83,11 +83,11 @@ Edit the ES modules in `src/esm/`, never `dist/` or `src/jquery.form.js`. `src/e
 
 It first tests the package as npm would publish it: `scripts/pack-fixture.mjs` runs `npm pack` and installs the tarball into fixture projects under `.pack/` (one per jQuery version, installed from the registry or npm's cache). `test/e2e/published-node.test.mjs` (`node --test`) loads it by name from CommonJS and ES modules in Node, with jsdom as the window, and `test/e2e/published.spec.mjs` loads it in the browser by script tag (plain and minified), RequireJS and an import map, then posts a form over XHR and uploads a file through the iframe. Set `JQUERY_FORM_TARBALL` to test a tarball you packed elsewhere.
 
-Set `JQUERY_FILE` to test another jQuery build, as for the suite. `npm run test:e2e:docker` runs them in Docker on all three browsers, including Firefox.
+Set `JQUERY_FILE` to test another jQuery build, as for the suite. `npm run test:e2e:docker` runs them in Docker, on Linux as in CI.
 
 ### Running tests in Docker
 
-Playwright's Firefox build does not start on some macOS versions, and `npm test` covers only Chromium and WebKit. To run the suite on Firefox (or on all three browsers under Linux), use Docker. The scripts use the Playwright image that matches the `playwright` version in `package.json` and leave your local `node_modules` untouched:
+`npm test` and `npm run test:e2e` run on Chromium, WebKit and Firefox. To run them under Linux, as CI does, use Docker. The scripts use the Playwright image that matches the `playwright` version in `package.json` and leave your local `node_modules` untouched:
 
 ```shell
 npm run test:firefox   # the suite on Firefox

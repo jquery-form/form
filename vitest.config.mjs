@@ -80,14 +80,10 @@ const jqueryAsModule = {
   },
 };
 
-// The suite runs on Chromium and WebKit, as instances named suite-chromium and suite-webkit.
-// suite-firefox is added only with JQUERY_FORM_FIREFOX=1 (scripts/test-docker.sh runs it in Docker):
-// Playwright's Firefox build does not start on the maintainer's macOS, so npm test leaves it out.
-// V8 coverage only exists in Chromium, so npm test runs suite-webkit in a second run.
-const suiteBrowsers = ["chromium", "webkit"];
-if (process.env.JQUERY_FORM_FIREFOX === "1") {
-  suiteBrowsers.push("firefox");
-}
+// The suite runs on Chromium, WebKit and Firefox, as instances named suite-chromium,
+// suite-webkit and suite-firefox. V8 coverage only exists in Chromium, so npm test runs the
+// other two in a second run.
+const suiteBrowsers = ["chromium", "webkit", "firefox"];
 
 const browser = (names, project) => ({
   enabled: true,

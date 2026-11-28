@@ -38,9 +38,9 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}
-      # npm test runs the suite in Chromium and WebKit; WebKit needs its system libraries.
-      - run: npx playwright install --with-deps chromium webkit
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}-chromium-webkit-firefox
+      # npm test runs the suite in Chromium, WebKit and Firefox; WebKit and Firefox need system libraries.
+      - run: npx playwright install --with-deps chromium webkit firefox
       - run: npm test
       - name: Check committed dist matches the build
         run: git diff --exit-code -- dist src/jquery.form.js
