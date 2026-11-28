@@ -44,7 +44,7 @@ describe("form", function () {
       delete $.fn.prop;
 
       try {
-        await import("../../src/jquery.form.js?without-prop");
+        await import("../../src/esm/jquery.form.js?without-prop");
       } finally {
         $.fn.prop = saved.prop;
       }
@@ -122,7 +122,7 @@ describe("form", function () {
       nodesBefore = document.getElementsByTagName("*").length;
 
       try {
-        await import("../../src/jquery.form.js?reload");
+        await import("../../src/esm/jquery.form.js?reload");
       } finally {
         nodesAfter = document.getElementsByTagName("*").length;
         added = {
@@ -174,7 +174,7 @@ describe("form", function () {
       });
 
       try {
-        await import("../../src/jquery.form.js?without-fileapi");
+        await import("../../src/esm/jquery.form.js?without-fileapi");
       } finally {
         Object.defineProperty(HTMLInputElement.prototype, "files", files);
       }
@@ -237,7 +237,7 @@ describe("form", function () {
       Object.defineProperty(window, "FormData", { configurable: true, value: undefined });
 
       try {
-        await import("../../src/jquery.form.js?without-formdata");
+        await import("../../src/esm/jquery.form.js?without-formdata");
       } finally {
         Object.defineProperty(window, "FormData", formData);
       }

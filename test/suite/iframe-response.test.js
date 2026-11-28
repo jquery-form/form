@@ -1,5 +1,5 @@
 import { assert, describe, it } from "vitest";
-import { getDoc, httpData, readResponse } from "../../src/iframe-response.js";
+import { getDoc, httpData, readResponse } from "../../src/esm/iframe-response.js";
 
 describe("iframe response reader", function () {
   function parse(markup, type) {

@@ -6,4 +6,4 @@ window.$ = window.jQuery = jQuery;
 const main = new DOMParser().parseFromString(html, "text/html").getElementById("main");
 document.body.appendChild(document.importNode(main, true));
 
-await import("../src/jquery.form.js");
+await import("../src/esm/jquery.form.js");

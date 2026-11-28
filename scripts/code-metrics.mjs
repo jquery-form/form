@@ -1,8 +1,8 @@
 // Prints size and complexity metrics for the plugin source, for the before-and-after columns in
 // docs/metrics.md. Build size is measured separately (`gzip -c | wc -c`).
 //
-//   npm run metrics                 every src/*.js in the working tree
-//   npm run metrics -- v4.3.0       every src/*.js at a git ref (older refs have one file)
+//   npm run metrics                 every src/esm/*.js in the working tree
+//   npm run metrics -- v4.3.0       every module source at a git ref (src/esm/*.js from 4.6.1, src/*.js before)
 //   npm run metrics -- path/to.js   any one file
 //
 // Several files are summed (lines, functions, complexity); hot spots are labeled file:line and
@@ -14,25 +14,33 @@ import { Linter } from "eslint";
 import prettier from "prettier";
 
 const SOURCE = "src/jquery.form.js";
+const SOURCES = "src/esm";
 
 function load(arg) {
   if (!arg) {
-    const files = readdirSync("src")
+    const files = readdirSync(SOURCES)
       .filter((name) => name.endsWith(".js"))
       .sort()
-      .map((name) => `src/${name}`);
-    return { label: "src/*.js", files: files.map((file) => [file, readFileSync(file, "utf8")]) };
+      .map((name) => `${SOURCES}/${name}`);
+    return {
+      label: `${SOURCES}/*.js`,
+      files: files.map((file) => [file, readFileSync(file, "utf8")]),
+    };
   }
   if (existsSync(arg)) {
     return { label: arg, files: [[arg, readFileSync(arg, "utf8")]] };
   }
-  const listed = execFileSync("git", ["ls-tree", "--name-only", arg, "src/"], { encoding: "utf8" })
-    .split("\n")
-    .filter((file) => file.endsWith(".js"))
-    .sort();
+  // From 4.6.1 the sources are in src/esm and src/jquery.form.js is the classic build; before, src/.
+  const list = (dir) =>
+    execFileSync("git", ["ls-tree", "--name-only", arg, `${dir}/`], { encoding: "utf8" })
+      .split("\n")
+      .filter((file) => file.endsWith(".js"))
+      .sort();
+  const modules = list(SOURCES);
+  const listed = modules.length ? modules : list("src");
   const files = listed.length ? listed : [SOURCE];
   return {
-    label: `${files.length > 1 ? "src/*.js" : files[0]} at ${arg}`,
+    label: `${files.length > 1 ? `${files[0].slice(0, files[0].lastIndexOf("/"))}/*.js` : files[0]} at ${arg}`,
     files: files.map((file) => [
       file,
       execFileSync("git", ["show", `${arg}:${file}`], { encoding: "utf8" }),

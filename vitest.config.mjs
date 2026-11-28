@@ -100,7 +100,7 @@ export default defineConfig({
   test: {
     coverage: {
       provider: "v8",
-      include: ["src/**/*.js"],
+      include: ["src/esm/**/*.js"],
       reporter: ["text-summary", "html"],
       thresholds: {
         100: true,

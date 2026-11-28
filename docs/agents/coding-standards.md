@@ -30,7 +30,7 @@ Use **[Conventional Commits](https://www.conventionalcommits.org/)**. Each messa
 ## Public text
 
 Public text is anything a user of the library reads: `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, the
-docs site pages, comments in `src/` (they ship in `dist/`), GitHub release notes, security advisories,
+docs site pages, comments in `src/esm/` (they ship in `dist/`), GitHub release notes, security advisories,
 and issue, PR and drupal.org comments.
 
 - Write it so it makes sense without the internal notes in `docs/plans/`, `docs/research/`,

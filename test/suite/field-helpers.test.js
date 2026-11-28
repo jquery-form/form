@@ -1,5 +1,5 @@
 import { assert, describe, it } from "vitest";
-import pluginExport from "../../src/jquery.form.js";
+import pluginExport from "../../src/esm/jquery.form.js";
 import {
   countHtmlParsed,
   resetFixture,

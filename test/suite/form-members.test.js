@@ -1,6 +1,6 @@
 import { assert, describe, it } from "vitest";
-import { callFormMethod, formMember } from "../../src/form-members.js";
-import { formAttribute } from "../../src/form-attributes.js";
+import { callFormMethod, formMember } from "../../src/esm/form-members.js";
+import { formAttribute } from "../../src/esm/form-attributes.js";
 
 describe("form members", function () {
   describe("formMember", function () {

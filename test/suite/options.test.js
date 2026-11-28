@@ -1,5 +1,5 @@
 import { assert, describe, it } from "vitest";
-import { selectorOption } from "../../src/options.js";
+import { selectorOption } from "../../src/esm/options.js";
 import { countHtmlParsed, resetFixture } from "./helpers.js";
 
 describe("options", function () {

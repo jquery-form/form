@@ -1,5 +1,5 @@
 import { assert, describe, it } from "vitest";
-import { beforeJQuery35, deprecate, deprecateOldJQuery, log } from "../../src/diagnostics.js";
+import { beforeJQuery35, deprecate, deprecateOldJQuery, log } from "../../src/esm/diagnostics.js";
 import { recordDeprecations, resetFixture } from "./helpers.js";
 
 describe("form", function () {

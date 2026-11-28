@@ -91,7 +91,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ["src/**/*.js"],
+    files: ["src/esm/**/*.js"],
     languageOptions: {
       sourceType: "module",
       globals: { ...globals.browser },

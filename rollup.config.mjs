@@ -83,7 +83,7 @@ const classicLayout = {
 };
 
 export default {
-  input: "src/jquery.form.js",
+  input: "src/esm/jquery.form.js",
   external: ["jquery"],
   output: [
     { file: "dist/jquery.form.mjs", format: "es", plugins: [moduleLayout] },

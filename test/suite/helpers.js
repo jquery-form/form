@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach } from "vitest";
-import { resetDeprecations } from "../../src/diagnostics.js";
+import { resetDeprecations } from "../../src/esm/diagnostics.js";
 
 // helper method
 export var arrayCount = function (arr, key) {
