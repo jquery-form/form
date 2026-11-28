@@ -1,6 +1,6 @@
 /*!
  * jQuery Form Plugin
- * version: 4.6.0
+ * version: 4.6.1
  * Requires jQuery v1.7.2 or later
  * Project repository: https://github.com/jquery-form/form
 
