@@ -68,16 +68,16 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}
-      - name: Install Chromium and WebKit
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}-chromium-webkit-firefox
+      - name: Install Chromium, WebKit and Firefox
         if: env.CODE == 'true'
         run: |
           start=$(date +%s)
-          trap 'printf "%s\t%s\n" "Install Chromium and WebKit" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
-          npx playwright install --with-deps chromium webkit
+          trap 'printf "%s\t%s\n" "Install Chromium, WebKit and Firefox" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
+          npx playwright install --with-deps chromium webkit firefox
       - name: Check the test script matches the CI steps
         run: |
-          expected="npm run lint && npm run format:check && npm run build && vitest run --coverage --project !suite-webkit && vitest run --project suite-webkit"
+          expected="npm run lint && npm run format:check && npm run build && vitest run --coverage --project !suite-webkit --project !suite-firefox && vitest run --project suite-webkit --project suite-firefox"
           actual=$(node -p "require('./package.json').scripts.test")
           if [ "$actual" != "$expected" ]; then
             echo "package.json test script has drifted from the CI steps."
@@ -106,13 +106,13 @@ jobs:
         run: |
           start=$(date +%s)
           trap 'printf "%s\t%s\n" "vitest run --coverage" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
-          npx vitest run --coverage --project !suite-webkit --reporter=default --reporter=json --outputFile.json=vitest-report.json
-      - name: vitest run --project suite-webkit
+          npx vitest run --coverage --project !suite-webkit --project !suite-firefox --reporter=default --reporter=json --outputFile.json=vitest-report.json
+      - name: vitest run --project suite-webkit --project suite-firefox
         if: env.CODE == 'true'
         run: |
           start=$(date +%s)
-          trap 'printf "%s\t%s\n" "vitest run --project suite-webkit" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
-          npx vitest run --project suite-webkit
+          trap 'printf "%s\t%s\n" "vitest run --project suite-webkit --project suite-firefox" "$(($(date +%s) - start))" >> "$TIMINGS"' EXIT
+          npx vitest run --project suite-webkit --project suite-firefox
       - name: Check committed dist matches the build
         if: env.CODE == 'true'
         run: |
@@ -185,7 +185,6 @@ jobs:
         run: npx vitest run --project suite-${{ matrix.browser }}
         env:
           JQUERY_FILE: ${{ matrix.file }}
-          JQUERY_FORM_FIREFOX: ${{ matrix.browser == 'firefox' && '1' || '' }}
 
   # End-to-end tests: the built plugin posting to a real server (npm run test:e2e).
   # Not a required check, so a docs-only PR can skip the whole job.
@@ -228,4 +227,3 @@ jobs:
         run: npm run test:e2e -- --project ${{ matrix.browser }}
         env:
           JQUERY_FILE: ${{ matrix.file }}
-          JQUERY_FORM_FIREFOX: ${{ matrix.browser == 'firefox' && '1' || '' }}
