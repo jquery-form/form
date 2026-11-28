@@ -30,8 +30,8 @@ The jQuery Form Plugin sends an ordinary HTML form with AJAX. Its main methods, 
      crossorigin="anonymous"
    ></script>
    <script
-     src="https://cdn.jsdelivr.net/npm/jquery-form@4.6.0/dist/jquery.form.min.js"
-     integrity="sha384-6nWaJ1CxEQhUyWbY8mCCA3pAsWr1hPIee2byhQUP4SN9ydEguzTY7hVQV/NVNgiQ"
+     src="https://cdn.jsdelivr.net/npm/jquery-form@4.6.1/dist/jquery.form.min.js"
+     integrity="sha384-4Xz+VDJUQ/ijcQQ5xNLhUuPl/+Pj3hvI39d6ngjSLEF2EygwKs62OeAS0PC2TjNl"
      crossorigin="anonymous"
    ></script>
    <script>
