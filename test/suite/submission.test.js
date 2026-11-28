@@ -590,6 +590,18 @@ describe("form", function () {
         assert.ok(called, "callback hit");
       });
 
+      // Concrete CMS reads the response in the callback it passes as the only argument.
+      it("should pass the response and status to a function argument, as to success", async function () {
+        const args = await new Promise(function (resolve) {
+          $("#form3").ajaxSubmit(function () {
+            resolve(Array.prototype.slice.call(arguments, 0, 2));
+          });
+        });
+
+        assert.match(args[0], /Lorem ipsum/);
+        assert.strictEqual(args[1], "success");
+      });
+
       it("should call beforeSubmit with fields in document order", async function () {
         const testData = ["a", "b", "c", "d", "e", "f"];
         const opts = {};

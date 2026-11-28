@@ -24,6 +24,18 @@ describe("form", function () {
   });
 
   describe("formToArray", function () {
+    // Concrete CMS passes formToArray(true) straight to $.ajax as data.
+    it("should give $.param only names and values when its result is used as $.ajax data", function () {
+      const $form = $(
+        '<form><input name="title" value="a-b" required><select name="kind"><option selected>x</option></select>' +
+          '<input type="checkbox" name="flag" value="on" checked></form>',
+      ).appendTo("#main");
+
+      const data = $form.formToArray(true);
+
+      assert.strictEqual($.param(data), "title=a-b&kind=x&flag=on");
+    });
+
     it("should include controls associated by the form attribute", function () {
       const $form = $('<form id="external-owner"><input name="inside" value="1"></form>');
       $form.appendTo("#main");

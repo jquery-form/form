@@ -861,6 +861,43 @@ describe("form", function () {
 
     // Drupal's and Backdrop's misc/ajax.js set form.clk to the triggering button themselves, then
     // call ajaxSubmit from their own handler, without ajaxForm's click capture.
+    // OpenSourcePOS re-enables disabled controls in beforeSerialize; Concrete CMS appends a hidden
+    // action_* input before it calls ajaxSubmit.
+    describe("a form the page changes just before it is serialized", function () {
+      it("should send controls that beforeSerialize enables or sets", function () {
+        const $form = makeForm(
+          '<form action="ajax/text.html" method="post">' +
+            '<input name="rate" value="5" disabled>' +
+            '<input name="note" value="">' +
+            "</form>",
+        );
+
+        const settings = captureAjaxOptions($form, {
+          beforeSerialize: function ($f) {
+            $f.find('[name="rate"]').prop("disabled", false);
+            $f.find('[name="note"]').val("set late");
+          },
+        });
+
+        assert.strictEqual(settings.data, "rate=5&note=set+late");
+      });
+
+      it("should send a hidden input appended after ajaxForm bound the form", function () {
+        const $form = makeForm(
+          '<form action="ajax/text.html" method="post">' +
+            '<input name="title" value="t">' +
+            '<input type="submit" name="op" value="Save">' +
+            "</form>",
+        ).ajaxForm();
+        $('<input type="hidden" name="action_publish" value="1">').appendTo($form);
+        $form[0].clk = $form.find('[name="op"]')[0];
+
+        const settings = captureAjaxOptions($form, {});
+
+        assert.strictEqual(settings.data, "title=t&op=Save&action_publish=1");
+      });
+    });
+
     describe("a submitter the page sets on form.clk", function () {
       it("should send the button the page set, at its place, in a urlencoded body", function () {
         const $form = makeForm(
