@@ -59,8 +59,8 @@
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.1",
     "@rollup/plugin-terser": "1.0.2",
-    "@vitest/browser-playwright": "5.1.1",
-    "@vitest/coverage-v8": "5.1.1",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.15.0",
     "eslint-config-prettier": "10.1.8",
     "globals": "17.14.0",
@@ -72,7 +72,7 @@
     "prettier": "3.10.1",
     "requirejs": "2.3.8",
     "rollup": "4.68.8",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "overrides": {
     "minimatch": "11.0.4"
