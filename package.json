@@ -57,22 +57,22 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@rollup/plugin-terser": "1.0.2",
-    "@vitest/browser-playwright": "5.1.1",
-    "@vitest/coverage-v8": "5.1.1",
-    "eslint": "10.15.0",
-    "eslint-config-prettier": "10.1.8",
-    "globals": "17.14.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "globals": "17.15.0",
     "jquery": "3.7.1",
     "jquery4": "npm:jquery@4.0.0",
     "jsdom": "31.0.1",
     "magic-string": "1.4.5",
-    "playwright": "1.65.1",
-    "prettier": "3.10.1",
+    "playwright": "1.65.2",
+    "prettier": "3.10.2",
     "requirejs": "2.3.8",
-    "rollup": "4.68.8",
-    "vitest": "5.1.1"
+    "rollup": "4.69.3",
+    "vitest": "5.1.2"
   },
   "overrides": {
     "minimatch": "11.0.4"
