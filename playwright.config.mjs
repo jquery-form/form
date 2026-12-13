@@ -2,12 +2,8 @@ import { defineConfig } from "@playwright/test";
 
 // End-to-end tests (npm run test:e2e): the built plugin in a real page, posting to the test server
 // in test/e2e/server.mjs. JQUERY_FILE picks the jQuery build, JQUERY_FORM_DIST the plugin build.
-// Firefox runs only with JQUERY_FORM_FIREFOX=1 (scripts/test-docker.sh --e2e runs it in Docker).
 const port = Number(process.env.E2E_PORT || 4310);
-const browsers = ["chromium", "webkit"];
-if (process.env.JQUERY_FORM_FIREFOX === "1") {
-  browsers.push("firefox");
-}
+const browsers = ["chromium", "webkit", "firefox"];
 
 export default defineConfig({
   testDir: "test/e2e",

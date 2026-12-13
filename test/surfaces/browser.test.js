@@ -49,7 +49,7 @@ describe("when the classic build runs its factory", () => {
     // A sloppy-mode write to a read-only property is silently ignored; a strict one throws.
     const page = `<script src="${jquery3}"></script>
       <script>
-        Object.defineProperty(jQuery.fn, "attr2", { value: null, writable: false });
+        Object.defineProperty(jQuery.fn, "ajaxSubmit", { value: null, writable: false });
         window.onerror = function (message) {
           window.result = message;
         };
@@ -63,7 +63,7 @@ describe("when the classic build runs its factory", () => {
 
     const result = await loadPage(page);
 
-    expect(result).toMatch(/read.only property 'attr2'/);
+    expect(result).toMatch(/read.only property 'ajaxSubmit'/);
   });
 });
 
@@ -104,5 +104,21 @@ describe("when the module build is bundled with the CommonJS jQuery 3", () => {
 
     expect(plugin).toBe("function");
     expect(form).toBe($);
+  });
+});
+
+// Review Board imports the default export and calls it like the 4.3.0 CommonJS factory:
+// setupJQueryForm(globalThis, $). Since 4.4.0 bundlers load the module build, whose default is jQuery.
+describe("when the module build's default export is called like the CommonJS factory", () => {
+  it("should not throw or replace the registered plugin", () => {
+    // Arrange
+    const ajaxSubmit = $.fn.ajaxSubmit;
+
+    // Act
+    const call = () => form(globalThis, $);
+
+    // Assert
+    expect(call).not.toThrow();
+    expect($.fn.ajaxSubmit).toBe(ajaxSubmit);
   });
 });
