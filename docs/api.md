@@ -119,6 +119,8 @@ $("#myFormId .specialFields").clearFields();
 
 Features that 5.0 removes still work on 4.x. With debug output on (`$.fn.ajaxSubmit.debug = true`), the plugin logs a `console.warn` the first time each one is used, once per page, naming the replacement. Nothing is logged with debug off.
 
+With debug output on, the plugin also warns once per page when an `ajaxForm` or `ajaxSubmit` option name differs only in case from an option the plugin or `$.ajax` reads, such as `datatype` instead of `dataType`: `` `datatype` is ignored; did you mean `dataType`? ``.
+
 | Deprecated                                                                                     | Use instead                                                       |
 | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | `clearInputs`                                                                                  | `clearFields`                                                     |

@@ -29,11 +29,11 @@ import {
 } from "./successful-controls.js";
 import { deprecate, deprecateOldJQuery, log } from "./diagnostics.js";
 import { sendAjax, sendFormData } from "./xhr-transport.js";
+import { submitOptions, warnMisCasedOptions } from "./options.js";
 import { createIframeTransport } from "./iframe-transport.js";
 import { createSubmission } from "./submission.js";
 import { formAttribute } from "./form-attributes.js";
 import jQuery from "jquery";
-import { submitOptions } from "./options.js";
 
 (function ($) {
   "use strict";
@@ -133,6 +133,7 @@ import { submitOptions } from "./options.js";
    */
   $.fn.ajaxSubmit = function (options, data, dataType, onSuccess) {
     deprecateOldJQuery($.fn.jquery);
+    warnMisCasedOptions(options);
 
     // fast fail if nothing selected (http://dev.jquery.com/ticket/2752)
     if (!this.length) {

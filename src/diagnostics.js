@@ -18,11 +18,8 @@ export function log() {
 
 var warned = {};
 
-/**
- * A deprecation warning: console.warn, only while debug is on, once per id per page. The message
- * names the replacement; the warning adds that the feature is removed in 5.0.
- */
-export function deprecate(id, message) {
+// A warning under debug: console.warn, once per id per page.
+function warnOnce(id, message) {
   if (!jQuery.fn.ajaxSubmit.debug || warned[id]) {
     return;
   }
@@ -30,8 +27,21 @@ export function deprecate(id, message) {
   warned[id] = true;
 
   if (window.console && typeof window.console.warn === "function") {
-    window.console.warn("[jquery.form] " + message + " (removed in 5.0)");
+    window.console.warn("[jquery.form] " + message);
   }
+}
+
+/**
+ * A deprecation warning: console.warn, only while debug is on, once per id per page. The message
+ * names the replacement; the warning adds that the feature is removed in 5.0.
+ */
+export function deprecate(id, message) {
+  warnOnce(id, message + " (removed in 5.0)");
+}
+
+// Warns once per page that an option name has the wrong case.
+export function warnOptionCase(id, message) {
+  warnOnce(id, message);
 }
 
 // Forgets which deprecations have warned (for tests).
