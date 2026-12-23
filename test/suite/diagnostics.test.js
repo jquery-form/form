@@ -85,6 +85,71 @@ describe("form", function () {
     });
   });
 
+  describe("option name casing", function () {
+    it("should warn once per page, naming dataType, when datatype is passed to ajaxSubmit", function () {
+      const $form = $('<form action="ajax/text.html"></form>').appendTo("#main");
+
+      const warnings = recordDeprecations(true, function () {
+        $form.ajaxSubmit({ datatype: "json", beforeSubmit: () => false });
+        $form.ajaxSubmit({ datatype: "json", beforeSubmit: () => false });
+      });
+
+      assert.deepEqual(warnings, ["[jquery.form] `datatype` is ignored; did you mean `dataType`?"]);
+    });
+
+    it("should warn once per page, naming the plugin option, when a plugin option is miscased in ajaxForm", function () {
+      const $form = $('<form action="ajax/text.html"></form>').appendTo("#main");
+
+      const warnings = recordDeprecations(true, function () {
+        $form.ajaxForm({ replacetarget: true });
+        $form.ajaxForm({ replacetarget: true });
+      });
+
+      assert.deepEqual(warnings, [
+        "[jquery.form] `replacetarget` is ignored; did you mean `replaceTarget`?",
+      ]);
+    });
+
+    it("should stay silent about a miscased option when debug is off", function () {
+      const $form = $('<form action="ajax/text.html"></form>').appendTo("#main");
+
+      const warnings = recordDeprecations(false, function () {
+        $form.ajaxSubmit({ datatype: "json", beforeSubmit: () => false });
+        $form.ajaxForm({ replacetarget: true });
+      });
+
+      assert.deepEqual(warnings, []);
+    });
+
+    it("should not warn about correctly cased plugin and $.ajax options", function () {
+      const $form = $('<form action="ajax/text.html"></form>').appendTo("#main");
+
+      const warnings = recordDeprecations(true, function () {
+        $form.ajaxSubmit({
+          dataType: "json",
+          beforeSubmit: () => false,
+          headers: {},
+          timeout: 0,
+          traditional: false,
+          replaceTarget: false,
+        });
+        $form.ajaxForm({ replaceTarget: false });
+      });
+
+      assert.deepEqual(warnings, []);
+    });
+
+    it("should not warn about an unknown option that does not match an option name", function () {
+      const $form = $('<form action="ajax/text.html"></form>').appendTo("#main");
+
+      const warnings = recordDeprecations(true, function () {
+        $form.ajaxSubmit({ dataTypo: "json", beforeSubmit: () => false });
+      });
+
+      assert.deepEqual(warnings, []);
+    });
+  });
+
   describe("deprecations", function () {
     it("should warn once, naming clearFields, when clearInputs is called twice under debug", function () {
       const $input = $('<input type="text" value="x">');

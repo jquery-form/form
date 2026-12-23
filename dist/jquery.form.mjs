@@ -273,11 +273,8 @@ function log() {
 
 var warned = {};
 
-/**
- * A deprecation warning: console.warn, only while debug is on, once per id per page. The message
- * names the replacement; the warning adds that the feature is removed in 5.0.
- */
-function deprecate(id, message) {
+// A warning under debug: console.warn, once per id per page.
+function warnOnce(id, message) {
   if (!jQuery.fn.ajaxSubmit.debug || warned[id]) {
     return;
   }
@@ -285,8 +282,21 @@ function deprecate(id, message) {
   warned[id] = true;
 
   if (window.console && typeof window.console.warn === "function") {
-    window.console.warn("[jquery.form] " + message + " (removed in 5.0)");
+    window.console.warn("[jquery.form] " + message);
   }
+}
+
+/**
+ * A deprecation warning: console.warn, only while debug is on, once per id per page. The message
+ * names the replacement; the warning adds that the feature is removed in 5.0.
+ */
+function deprecate(id, message) {
+  warnOnce(id, message + " (removed in 5.0)");
+}
+
+// Warns once per page that an option name has the wrong case.
+function warnOptionCase(id, message) {
+  warnOnce(id, message);
 }
 
 // True for a jQuery version string older than 3.5.
@@ -303,6 +313,98 @@ function deprecateOldJQuery(version) {
     deprecate(
       "jquery",
       "support for jQuery " + version + " is deprecated, 5.0 needs jQuery 3.5 or later"
+    );
+  }
+}
+
+// Options read by the plugin or by jQuery's $.ajax. A key that differs only in case is ignored
+// by both, so it is worth warning about the likely typo.
+var knownOptions = {};
+var optionNames = [
+  // Plugin options.
+  "beforeFormUnbind",
+  "beforeSerialize",
+  "beforeSubmit",
+  "clearForm",
+  "closeKeepAlive",
+  "complete",
+  "contentType",
+  "context",
+  "data",
+  "dataType",
+  "delegation",
+  "error",
+  "extraData",
+  "filtering",
+  "forceSync",
+  "formData",
+  "iframe",
+  "iframeSrc",
+  "iframeTarget",
+  "includeHidden",
+  "method",
+  "replaceTarget",
+  "requestFormat",
+  "resetForm",
+  "semantic",
+  "success",
+  "target",
+  "traditional",
+  "type",
+  "uploadProgress",
+  "url",
+  // $.ajax settings.
+  "accepts",
+  "async",
+  "beforeSend",
+  "cache",
+  "contents",
+  "converters",
+  "crossDomain",
+  "dataFilter",
+  "global",
+  "headers",
+  "ifModified",
+  "isLocal",
+  "jsonp",
+  "jsonpCallback",
+  "mimeType",
+  "password",
+  "processData",
+  "scriptAttrs",
+  "scriptCharset",
+  "statusCode",
+  "timeout",
+  "username",
+  "xhr",
+  "xhrFields",
+];
+
+for (var i = 0; i < optionNames.length; i++) {
+  knownOptions[optionNames[i].toLowerCase()] = optionNames[i];
+}
+
+var hasOwn$1 = Object.prototype.hasOwnProperty;
+
+function warnMisCasedOptions(options) {
+  if (!options || typeof options !== "object") {
+    return;
+  }
+
+  for (var key in options) {
+    if (!hasOwn$1.call(options, key)) {
+      continue;
+    }
+
+    var lower = key.toLowerCase();
+
+    if (!hasOwn$1.call(knownOptions, lower) || knownOptions[lower] === key) {
+      continue;
+    }
+
+    warnOptionCase(
+      "option-case:" + lower,
+      "`" + key + "` is ignored; did you mean `" + knownOptions[lower] + "`?"
     );
   }
 }
@@ -540,6 +642,7 @@ var selectionOnly = {};
  */
 function ajaxForm(options, data, dataType, onSuccess) {
   deprecateOldJQuery(jQuery.fn.jquery);
+  warnMisCasedOptions(options);
   options = shorthandOptions(options, data, dataType, onSuccess) || {};
 
   if (typeof options.delegation === "string") {
@@ -2386,6 +2489,7 @@ function createSubmission(feature, forms, serialization) {
    */
   $.fn.ajaxSubmit = function (options, data, dataType, onSuccess) {
     deprecateOldJQuery($.fn.jquery);
+    warnMisCasedOptions(options);
 
     // fast fail if nothing selected (http://dev.jquery.com/ticket/2752)
     if (!this.length) {

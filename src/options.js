@@ -1,5 +1,97 @@
+import { log, warnOptionCase } from "./diagnostics.js";
 import jQuery from "jquery";
-import { log } from "./diagnostics.js";
+
+// Options read by the plugin or by jQuery's $.ajax. A key that differs only in case is ignored
+// by both, so it is worth warning about the likely typo.
+var knownOptions = {};
+var optionNames = [
+  // Plugin options.
+  "beforeFormUnbind",
+  "beforeSerialize",
+  "beforeSubmit",
+  "clearForm",
+  "closeKeepAlive",
+  "complete",
+  "contentType",
+  "context",
+  "data",
+  "dataType",
+  "delegation",
+  "error",
+  "extraData",
+  "filtering",
+  "forceSync",
+  "formData",
+  "iframe",
+  "iframeSrc",
+  "iframeTarget",
+  "includeHidden",
+  "method",
+  "replaceTarget",
+  "requestFormat",
+  "resetForm",
+  "semantic",
+  "success",
+  "target",
+  "traditional",
+  "type",
+  "uploadProgress",
+  "url",
+  // $.ajax settings.
+  "accepts",
+  "async",
+  "beforeSend",
+  "cache",
+  "contents",
+  "converters",
+  "crossDomain",
+  "dataFilter",
+  "global",
+  "headers",
+  "ifModified",
+  "isLocal",
+  "jsonp",
+  "jsonpCallback",
+  "mimeType",
+  "password",
+  "processData",
+  "scriptAttrs",
+  "scriptCharset",
+  "statusCode",
+  "timeout",
+  "username",
+  "xhr",
+  "xhrFields",
+];
+
+for (var i = 0; i < optionNames.length; i++) {
+  knownOptions[optionNames[i].toLowerCase()] = optionNames[i];
+}
+
+var hasOwn = Object.prototype.hasOwnProperty;
+
+export function warnMisCasedOptions(options) {
+  if (!options || typeof options !== "object") {
+    return;
+  }
+
+  for (var key in options) {
+    if (!hasOwn.call(options, key)) {
+      continue;
+    }
+
+    var lower = key.toLowerCase();
+
+    if (!hasOwn.call(knownOptions, lower) || knownOptions[lower] === key) {
+      continue;
+    }
+
+    warnOptionCase(
+      "option-case:" + lower,
+      "`" + key + "` is ignored; did you mean `" + knownOptions[lower] + "`?"
+    );
+  }
+}
 
 // The arguments ajaxSubmit and ajaxForm accept in place of an options object.
 

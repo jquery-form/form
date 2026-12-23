@@ -6,6 +6,8 @@
 Both `ajaxForm` and `ajaxSubmit` support numerous options which can be provided using plain JavaScript `options` object containing any of the options below:  
 **Note:** Aside from the options listed below, you can also pass any of the standard [$.ajax settings](https://api.jquery.com/jQuery.ajax/#jQuery-ajax-settings) to ajaxForm and ajaxSubmit.
 
+Option names are case-sensitive: `datatype` is ignored, while `dataType` is read. With `$.fn.ajaxSubmit.debug = true`, the plugin warns once per page when an option name differs only in case from a plugin or `$.ajax` option, suggesting the right spelling.
+
 ### beforeFormUnbind
 
 Default: `null`  

@@ -1,8 +1,8 @@
 import { assertRealParent, closestByTag, formMember, isElement } from "./form-members.js";
 import { captureEventSubmitter, captureSubmitter } from "./submitter.js";
 import { deprecate, deprecateOldJQuery, log } from "./diagnostics.js";
+import { shorthandOptions, warnMisCasedOptions } from "./options.js";
 import jQuery from "jquery";
-import { shorthandOptions } from "./options.js";
 
 // ajaxForm binding: the submit and click handlers that send a form through ajaxSubmit. The
 // handlers look up $.fn.ajaxSubmit when they run, so a replacement installed later is used.
@@ -153,6 +153,7 @@ var selectionOnly = {};
  */
 export function ajaxForm(options, data, dataType, onSuccess) {
   deprecateOldJQuery(jQuery.fn.jquery);
+  warnMisCasedOptions(options);
   options = shorthandOptions(options, data, dataType, onSuccess) || {};
 
   if (typeof options.delegation === "string") {
